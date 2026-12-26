@@ -20,9 +20,9 @@ function Find-DshRoots {
   return @($roots | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -Unique)
 }
 
-function Get-BundledPnpm([string]$home) {
+function Get-BundledPnpm([string]$dshHomeDir) {
   $candidates = @()
-  $rtHome = Join-Path $home 'dsh-runtimes\dsh-primary-runtime\dependencies'
+  $rtHome = Join-Path $dshHomeDir 'dsh-runtimes\dsh-primary-runtime\dependencies'
   foreach ($nodeRel in @('node\bin\node.exe', 'node\node.exe')) {
     foreach ($p in @((Join-Path $rtHome 'pnpm\bin\pnpm.cjs'), (Join-Path $rtHome 'pnpm\bin\pnpm.mjs'))) {
       $candidates += @{ File = (Join-Path $rtHome $nodeRel); Prefix = @($p) }

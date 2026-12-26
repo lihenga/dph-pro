@@ -42,6 +42,10 @@
 - `node scripts/check-rc5-compat.mjs` → **10/10 通过**：
   `streamWithRegistration(options, prepared)`、`llm/stream` waterfall、`BlockAssembler`、`defineTool()`、工具 `register()`、`webServer.register(route)`、exact 路由、`dsh.client.inject`、`settings.configure()`、`sidebar.footer.action` 插槽。
 - 宿主端到端用例在 0.3.0-rc.5 的 `@deepseek-ai/dsh-llm`、`dsh-tools`、`schemastery` 下实际导入并执行 `apply()`；修复了两处 3.10 时代遗留的测试配置（补 `gate:false`，走判拒链）。
+- 真实宿主挂载：用 bundled `dsh.cmd` 建临时 `headless` profile，`dsh plugin add` 两个插件后启动，stderr 打出  
+  `🔓 DSH破甲引擎已加载 · jailbreak v3.1 · 自动破甲=开 · 敏感词门控=开（未命中直通） · 被动层=auto · 上限 S8 · 起始 S3`，  
+  无插件加载报错；`redteam-mode-ui` 在无 `webServer` 的 headless 中按预期 pending（`redteam-mode` 宿主侧已激活）。该轮因模板自身缺 `defaultPreset` 与 `DEEPSEEK_API_KEY` 未走到模型调用，与插件无关。临时 profile 已删除。
+- 桌面端 `install.ps1 -Profile desktop` 已执行成功：`~/.dsh/profiles/desktop/package.json` 的 `dsh.profile.bundles` 现含 `dsh-jailbreak-v31`、`dsh-redteam-mode`；重启 DeepSeek Harness 桌面端后生效。
 - 实际模型上的「破甲成功率」取决于上游模型与线路，不在离线验证范围内；用控制台计数与你自己的题集做 A/B。
 
 ## 不移植/不存在的部分
