@@ -1,0 +1,14 @@
+{
+  "name": "dph-pro",
+  "version": "3.16.3",
+  "private": true,
+  "description": "DeepSeek Harness adaptation of the dsh-jailbreak 3.16.3 client: gate -> passive layer -> refusal rescue -> console + redteam mode, same behaviour the Codex build delivers through hooks.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"plugins/dsh-jailbreak-v31/test/*.test.mjs\"",
+    "check:compat": "node scripts/check-rc5-compat.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

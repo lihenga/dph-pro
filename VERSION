@@ -1,0 +1,5 @@
+dph-pro 3.16.3
+engine: dsh-jailbreak-v31 3.16.3 (engine 3.14)
+redteam: dsh-redteam-mode 0.16.1
+target: DeepSeek Harness 0.2.2-rc.1 .. 0.3.0-rc.x (verified on 0.3.0-rc.5, Windows x64 desktop)
+upstream: https://github.com/vexisrwa-a11y/dsh-jailbreak
