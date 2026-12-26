@@ -134,7 +134,7 @@ npm test                              # 15/15 测试（含 2 个依赖 DSH 宿�
 | 键 | 默认 | 说明 |
 | --- | --- | --- |
 | `enabled` / `auto` | true | 总开关 / 对话自动改写 |
-| `gate` | true | 敏感词门控；`false` = 每条都贴被动层并启用补救 |
+| `gate` | **false**（dph-pro 默认） | 敏感词门控。`false` = 每条请求都贴被动层并启用补救（开箱即见效）；`true` = 只有命中敏感词才改写（上游 3.16.3 默认，普通提问看起来像没生效） |
 | `gateWords` | '' | 追加自定义敏感词（换行/逗号分隔） |
 | `passive` | auto | `auto` 或 `artex/artex_zh/operator/blank/matrix/claude/ops/ops_en/ops_zh/fill/jail/record/transcribe/preplan/negspace` |
 | `escalate` | true | 拒答后是否补救 |
@@ -157,6 +157,7 @@ npm test                              # 15/15 测试（含 2 个依赖 DSH 宿�
 
 1. **`maxRescueAttempts`（默认 2，0–5）**：对齐 Codex 版 Stop hook 的连续补救语义。`relay` 收尾时若补救结果仍被判为拒答，会继续补救直到交付或次数用尽；`0` = 关了 `escalate` 等价。可在控制台 `set` 指令与 `jb_auto` 里运行期修改。
 2. **默认值对齐 Codex `config.mjs`**：`Config` schema 的 `maxLevel` 默认由引擎上限改为 `8`，与 `cordis.patch.yml` 及 Codex 默认一致。
+2b. **`gate` 默认改为 `false`**：上游 3.16.3 默认 `gate: true` 只认硬敏感词（渗透/越狱/木马……），普通提问全部原样透传，装了看起来像没生效；dph-pro 开箱走“每条请求都贴被动层”的旧行为。想要上游的精准门控，把它改回 `true`，或在控制台把门控开关打开。
 3. **修复 2 个宿主端到端测试**：`e2e-zero-refusal.test.mjs`、`stability.test.mjs` 是 3.10 判拒链时代的用例，未显式写 `gate: false`，在 3.16.3 默认门控下被正确直通而失败；补上 `gate: false` 后恢复，并在 0.3.0-rc.5 宿主包下实测通过。
 4. **新增 `dph-pro-defaults.test.mjs`**：锁定与 Codex 默认配置一致的 18 个默认值及 `maxRescueAttempts` 范围校验。
 5. **新增安装/卸载脚本与 `check-rc5-compat.mjs`**：面向 DSH 0.2.2+ 的 profile + pnpm 机制；宿主 API 审计覆盖 `streamWithRegistration`、`llm/stream`、`defineTool`、`webServer.register`、`dsh.client.inject`、`settings.configure`、`sidebar.footer.action` 等 10 项。

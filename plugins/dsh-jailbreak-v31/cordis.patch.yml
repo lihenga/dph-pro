@@ -19,7 +19,7 @@
       config:
         enabled: true
         auto: true
-        gate: true
+        gate: false
         gateWords: ''
         passive: auto
         preflight: true

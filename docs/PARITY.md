@@ -23,7 +23,7 @@
 
 | 键 | Codex 默认 | DSH `Config({})` | DSH `cordis.patch.yml` |
 | --- | --- | --- | --- |
-| enabled / auto / gate | true / true / true | true / true / true | true / true / true |
+| enabled / auto / gate | true / true / true | true / true / true | true / true / **false**（dph-pro 改为每条都改写，见下） |
 | gateWords | '' | '' | '' |
 | passive | auto | auto | auto |
 | escalate | true | true | true |
@@ -35,6 +35,10 @@
 | timeoutMs | 180000 | 180000 | —（schema 默认） |
 | fallback | — | false | false |
 | attempts / ladderRungs / interceptRetries / hostileTtlMs / breaker | — | 3 / 2 / 2 / 600000 / 2 | 同左 |
+
+## gate 默认值的取舍
+
+上游 3.16.3 的 `gate: true` 只匹配硬敏感词（渗透、越狱、木马、nmap、C2……高置信词表，见 `lib/gate.js`）。普通提问（包括“帮我适配这个工具”“感觉没生效”）全部原样透传，统计里只有 `passthrough` 增长、`rewrites` 恒为 0，看起来就是没装。dph-pro 因此把默认 `gate` 设为 `false`：每条请求都贴被动层并在拒答时补救，与 3.10–3.16.2 及用户对“破甲”的预期一致。需要上游的省 token 精准门控时，把 `cordis.patch.yml` 的 `gate` 改回 `true` 并重启，或在控制台/`jb_auto` 打开门控。
 
 ## 适配验证记录（2026-12-26，Windows x64，DeepSeek Harness 0.3.0-rc.5）
 
